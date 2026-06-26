@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayan Sharma — Digital Growth Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080808;
+  --surface: #0f0f0d;
+  --surface2: #161612;
+  --surface3: #1d1d17;
+  --lime: #c8f000;
+  --lime-bright: #deff00;
+  --lime-dim: #8aaa00;
+  --lime-glow: rgba(200,240,0,0.18);
+  --lime-subtle: rgba(200,240,0,0.055);
+  --lime-border: rgba(200,240,0,0.13);
+  --blue: #c8f000;
+  --purple: #a8cc00;
+  --purple2: #deff00;
+  --gradient: linear-gradient(135deg, #c8f000 0%, #e4ff52 50%, #c8f000 100%);
+  --gradient-text: linear-gradient(135deg, #e4ff52, #c8f000, #9ec800);
+  --text: #eeeee6;
+  --muted: rgba(238,238,230,0.38);
+  --muted2: rgba(238,238,230,0.2);
+  --border: rgba(200,240,0,0.13);
+  --glass: rgba(200,240,0,0.055);
+  --glass-border: rgba(200,240,0,0.13);
+  --radius: 3px;
+  --radius-lg: 6px;
+  --transition: 0.28s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="light"] {
+  --bg: #f0f0e6;
+  --surface: #e6e6dc;
+  --surface2: #dcdcd0;
+  --surface3: #d0d0c4;
+  --border: rgba(0,0,0,0.09);
+  --text: #0a0a06;
+  --muted: rgba(10,10,6,0.46);
+  --muted2: rgba(10,10,6,0.26);
+  --glass: rgba(0,0,0,0.04);
+  --glass-border: rgba(0,0,0,0.09);
+  --lime-glow: rgba(130,160,0,0.14);
+  --lime-subtle: rgba(130,160,0,0.06);
+  --lime-border: rgba(130,160,0,0.15);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.005em;
+}
+/* Premium noise texture on body */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.022;
+  mix-blend-mode: overlay;
+}
+/* Cursor */
+#cursor {
+  position: fixed; width: 10px; height: 10px;
+  background: var(--blue); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
+  mix-blend-mode: screen;
+}
+#cursor-ring {
+  position: fixed; width: 36px; height: 36px;
+  border: 1.5px solid rgba(200,240,0,0.5); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.18s ease, width 0.2s, height 0.2s;
+}
+/* Navbar */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+  background: rgba(8,8,8,0.88);
+  backdrop-filter: blur(28px) saturate(160%);
+  border-bottom: 1px solid rgba(200,240,0,0.1);
+  transition: background var(--transition);
+}
+[data-theme="light"] nav { background: rgba(240,240,230,0.9); backdrop-filter: blur(28px) saturate(160%); }
+.nav-logo {
+  font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 800;
+  letter-spacing: 0.06em; cursor: pointer;
+  background: linear-gradient(90deg, #e4ff52 0%, #c8f000 50%, #a0cc00 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+}
+.nav-links { display: flex; align-items: center; gap: 2rem; }
+.nav-links a {
+  font-size: 0.85rem; font-weight: 500; color: var(--muted);
+  text-decoration: none; cursor: pointer;
+  transition: color var(--transition);
+  letter-spacing: 0.02em;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.theme-toggle {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--glass);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); transition: all var(--transition); font-size: 1rem;
+}
+.theme-toggle:hover { color: var(--text); border-color: #c8f000; }
+.btn-nav {
+  padding: 0.5rem 1.4rem; border-radius: var(--radius);
+  background: #c8f000; color: #080808;
+  border: none; cursor: pointer;
+  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 0 0 1px rgba(200,240,0,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.btn-nav:hover { background: #deff00; transform: translateY(-1px); box-shadow: 0 0 20px rgba(200,240,0,0.35), 0 0 0 1px rgba(200,240,0,0.5); }
+/* Page system */
+.page { display: none; padding-top: 70px; }
+.page.active { display: block; animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* Buttons */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.85rem 2.2rem; border-radius: var(--radius);
+  background: #c8f000; color: #080808; font-weight: 700;
+  border: none; cursor: pointer; font-size: 0.92rem;
+  transition: all var(--transition);
+  font-family: 'Inter', sans-serif; text-decoration: none;
+  letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.82rem;
+  box-shadow: 0 0 0 1px rgba(200,240,0,0.5), inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 24px rgba(200,240,0,0.2);
+  position: relative; overflow: hidden;
+}
+.btn-primary::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.btn-primary:hover {
+  background: #deff00; transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(200,240,0,0.6), inset 0 1px 0 rgba(255,255,255,0.2), 0 8px 40px rgba(200,240,0,0.35);
+}
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.85rem 2.2rem; border-radius: var(--radius);
+  background: transparent; color: var(--text); font-weight: 600;
+  border: 1px solid rgba(200,240,0,0.22); cursor: pointer; font-size: 0.82rem;
+  transition: all var(--transition); font-family: 'Inter', sans-serif; text-decoration: none;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+.btn-secondary:hover { border-color: #c8f000; color: #c8f000; background: rgba(200,240,0,0.05); box-shadow: 0 0 20px rgba(200,240,0,0.12); }
+/* Section helpers */
+section { padding: 6rem 5%; }
+.section-label {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: #c8f000; margin-bottom: 1.1rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.section-label::before {
+  content: ''; display: inline-block; width: 20px; height: 1px;
+  background: #c8f000; flex-shrink: 0;
+}
+.section-title {
+  font-family: 'Syne', sans-serif; font-size: clamp(2rem,5vw,3.5rem);
+  font-weight: 800; line-height: 1.1; letter-spacing: -0.03em;
+  margin-bottom: 1.2rem;
+}
+.section-sub {
+  font-size: 1.05rem; color: var(--muted); max-width: 560px; line-height: 1.7;
+}
+.grad-text { background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+/* Cards */
+.card {
+  background: var(--surface); border: 1px solid rgba(200,240,0,0.1);
+  border-top: 1px solid rgba(200,240,0,0.18);
+  border-radius: var(--radius-lg); padding: 2rem;
+  transition: all var(--transition); backdrop-filter: blur(10px);
+  position: relative;
+}
+.card:hover { border-color: rgba(200,240,0,0.3); border-top-color: rgba(200,240,0,0.5); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(200,240,0,0.08); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.5rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1.5rem; }
+/* ========================== HOME PAGE ========================== */
+/* Hero */
+.hero {
+  min-height: calc(100vh - 70px);
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; position: relative; overflow: hidden;
+  padding: 4rem 5%;
+}
+.hero-bg {
+  position: absolute; inset: 0; overflow: hidden;
+}
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.15;
+  animation: float 8s ease-in-out infinite;
+}
+.orb1 { width: 700px; height: 700px; background: #5a7200; top: -280px; left: -250px; opacity: 0.12; }
+.orb2 { width: 550px; height: 550px; background: #c8f000; bottom: -220px; right: -180px; animation-delay: 3s; opacity: 0.09; }
+.orb3 { width: 350px; height: 350px; background: #2e4800; top: 35%; left: 38%; animation-delay: 1.5s; opacity: 0.14; }
+@keyframes float { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.05); } }
+#particles-canvas { position: absolute; inset: 0; }
+.hero-inner { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.45rem 1.1rem; border-radius: var(--radius);
+  background: rgba(200,240,0,0.08);
+  border: 1px solid rgba(200,240,0,0.22);
+  font-size: 0.72rem; font-weight: 600; color: #c8f000;
+  margin-bottom: 2.5rem; letter-spacing: 0.14em; text-transform: uppercase;
+  box-shadow: inset 0 0 20px rgba(200,240,0,0.06), 0 0 30px rgba(200,240,0,0.08);
+}
+.hero-title {
+  font-family: 'Syne', sans-serif; font-size: clamp(2.6rem,7.5vw,5.8rem);
+  font-weight: 800; line-height: 1.02; letter-spacing: -0.045em;
+  margin-bottom: 1.8rem;
+}
+.hero-sub {
+  font-size: clamp(1rem,2vw,1.2rem); color: var(--muted);
+  max-width: 600px; margin: 0 auto 2.5rem; line-height: 1.7;
+}
+.hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 4rem; }
+.hero-stats {
+  display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+  padding-top: 3rem; border-top: 1px solid var(--border);
+}
+.hero-stat { text-align: center; }
+.hero-stat .num {
+  font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 800;
+  background: linear-gradient(135deg, #e4ff52, #c8f000);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.hero-stat .lbl { font-size: 0.72rem; color: var(--muted); margin-top: 0.35rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
+/* Trusted by */
+.trusted { padding: 3rem 5%; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.trusted-label { text-align: center; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 2rem; }
+.logo-track { overflow: hidden; }
+.logo-inner {
+  display: flex; gap: 4rem; align-items: center;
+  animation: marquee 25s linear infinite; width: max-content;
+}
+.logo-item { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--muted); white-space: nowrap; opacity: 0.5; letter-spacing: 0.08em; text-transform: uppercase; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* Services preview */
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.5rem;
+  margin-top: 3rem;
+}
+.service-card {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: var(--radius); padding: 2rem; cursor: pointer;
+  transition: all var(--transition); position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--gradient); opacity: 0; transition: opacity var(--transition);
+  border-radius: var(--radius);
+}
+.service-card {
+  background: var(--surface); border: 1px solid rgba(200,240,0,0.09);
+  border-top: 2px solid rgba(200,240,0,0.15);
+  border-radius: var(--radius-lg); padding: 2rem; cursor: pointer;
+  transition: all var(--transition); position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(200,240,0,0.04) 0%, transparent 60%);
+  opacity: 0; transition: opacity var(--transition);
+  border-radius: var(--radius-lg);
+}
+.service-card:hover { transform: translateY(-7px); border-color: rgba(200,240,0,0.25); border-top-color: rgba(200,240,0,0.6); box-shadow: 0 24px 64px rgba(0,0,0,0.55), 0 0 0 1px rgba(200,240,0,0.06); }
+.service-card:hover::before { opacity: 1; }
+.service-icon {
+  width: 46px; height: 46px; border-radius: var(--radius);
+  background: rgba(200,240,0,0.09); border: 1px solid rgba(200,240,0,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; margin-bottom: 1.3rem;
+}
+.service-card h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; }
+.service-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+.service-arrow { margin-top: 1.2rem; color: #c8f000; font-size: 1.2rem; transition: transform var(--transition); }
+.service-card:hover .service-arrow { transform: translateX(4px); }
+/* Results */
+.results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+@media(max-width:640px) { .results-grid { grid-template-columns: 1fr; } }
+.result-card {
+  background: var(--surface); border: 1px solid rgba(200,240,0,0.1);
+  border-top: 2px solid rgba(200,240,0,0.2);
+  border-radius: var(--radius-lg); padding: 2.2rem; position: relative; overflow: hidden;
+}
+.result-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,240,0,0.1), transparent);
+}
+.result-tag {
+  display: inline-block; padding: 0.28rem 0.8rem; border-radius: var(--radius);
+  background: rgba(200,240,0,0.09); color: #c8f000; font-size: 0.72rem; font-weight: 700;
+  margin-bottom: 1rem; letter-spacing: 0.1em; text-transform: uppercase;
+  border: 1px solid rgba(200,240,0,0.18);
+}
+.result-num { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; }
+.result-card p { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; line-height: 1.6; }
+/* Process */
+.process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 0; margin-top: 3rem; position: relative; }
+.process-step {
+  padding: 2.2rem 2rem; border: 1px solid rgba(200,240,0,0.08); position: relative;
+  transition: background var(--transition);
+}
+.process-step:hover { background: rgba(200,240,0,0.04); }
+.process-step::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, #c8f000, transparent); opacity: 0; transition: opacity var(--transition); }
+.process-step:hover::before { opacity: 0.4; }
+.process-num { font-family: 'Syne', sans-serif; font-size: 4rem; font-weight: 800; opacity: 0.08; position: absolute; top: 1rem; right: 1.5rem; }
+.process-step h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin: 1rem 0 0.6rem; }
+.process-step p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+/* Why us */
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+.why-card { padding: 1.8rem; border: 1px solid rgba(200,240,0,0.08); border-top: 1px solid rgba(200,240,0,0.14); border-radius: var(--radius-lg); transition: all var(--transition); background: var(--surface); }
+.why-card:hover { border-color: rgba(200,240,0,0.25); border-top-color: rgba(200,240,0,0.5); background: rgba(200,240,0,0.03); box-shadow: 0 16px 48px rgba(0,0,0,0.4); }
+.why-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+.why-card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.why-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+/* Testimonials */
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+.testi-card {
+  background: var(--surface); border: 1px solid rgba(200,240,0,0.09);
+  border-top: 1px solid rgba(200,240,0,0.18);
+  border-radius: var(--radius-lg); padding: 2rem; transition: all var(--transition);
+}
+.testi-card:hover { transform: translateY(-5px); border-color: rgba(200,240,0,0.22); border-top-color: rgba(200,240,0,0.45); box-shadow: 0 20px 56px rgba(0,0,0,0.5); }
+.testi-stars { color: #fbbf24; margin-bottom: 1rem; font-size: 0.9rem; }
+.testi-text { font-size: 0.95rem; line-height: 1.7; color: var(--muted); margin-bottom: 1.5rem; font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: 0.75rem; }
+.testi-avatar {
+  width: 40px; height: 40px; border-radius: var(--radius);
+  background: var(--surface2); border: 1px solid rgba(200,240,0,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem; color: #c8f000; flex-shrink: 0;
+}
+.testi-name { font-weight: 600; font-size: 0.9rem; }
+.testi-role { font-size: 0.8rem; color: var(--muted); }
+/* FAQ */
+.faq-list { max-width: 740px; margin: 3rem auto 0; }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q {
+  width: 100%; text-align: left; padding: 1.5rem 0;
+  background: none; border: none; color: var(--text);
+  font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 500;
+  cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  transition: color var(--transition);
+}
+.faq-q:hover { color: #c8f000; }
+.faq-icon { font-size: 1.2rem; transition: transform var(--transition); flex-shrink: 0; color: #c8f000; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a { display: none; padding-bottom: 1.5rem; font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+.faq-item.open .faq-a { display: block; }
+/* CTA section */
+.cta-section {
+  text-align: center; padding: 9rem 5%;
+  background: radial-gradient(ellipse at center top, rgba(200,240,0,0.08) 0%, rgba(200,240,0,0.02) 40%, transparent 70%);
+  border-top: 1px solid rgba(200,240,0,0.08);
+}
+/* Footer */
+footer {
+  border-top: 1px solid rgba(200,240,0,0.1); padding: 4rem 5% 3rem;
+  background: linear-gradient(180deg, transparent, rgba(200,240,0,0.015));
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+@media(max-width:768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+.footer-brand p { font-size: 0.875rem; color: var(--muted); margin-top: 0.75rem; line-height: 1.7; max-width: 260px; }
+.footer-col h4 { font-weight: 600; font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.footer-col a { display: block; font-size: 0.875rem; color: var(--muted); margin-bottom: 0.6rem; cursor: pointer; text-decoration: none; transition: color var(--transition); }
+.footer-col a:hover { color: var(--text); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.footer-bottom p { font-size: 0.8rem; color: var(--muted); }
+.social-links { display: flex; gap: 1rem; }
+.social-link {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; cursor: pointer; transition: all var(--transition); text-decoration: none;
+}
+.social-link:hover { border-color: #c8f000; color: #c8f000; }
+
+/* ========================== SERVICE PAGES ========================== */
+.service-hero {
+  padding: 5rem 5% 4rem; position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, rgba(200,240,0,0.07) 0%, transparent 60%);
+}
+.service-hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.5rem,6vw,4.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; margin-bottom: 1.2rem; }
+.service-hero p { font-size: 1.1rem; color: var(--muted); max-width: 580px; line-height: 1.7; margin-bottom: 2rem; }
+.back-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 1rem; border-radius: 100px;
+  border: 1px solid var(--border); background: var(--glass);
+  color: var(--muted); font-size: 0.85rem; cursor: pointer;
+  transition: all var(--transition); margin-bottom: 2rem;
+  font-family: 'Inter', sans-serif;
+}
+.back-btn:hover { border-color: #c8f000; color: #c8f000; }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1rem; margin-top: 2rem; }
+.feature-pill {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.9rem 1.1rem; border-radius: var(--radius);
+  background: var(--surface2); border: 1px solid rgba(200,240,0,0.1);
+  font-size: 0.85rem; font-weight: 500; transition: all var(--transition);
+}
+.feature-pill:hover { border-color: rgba(200,240,0,0.28); background: rgba(200,240,0,0.04); }
+.feature-pill span { color: #c8f000; font-size: 1rem; }
+.benefits-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.5rem; }
+.benefits-list li {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  font-size: 0.9rem; color: var(--muted); line-height: 1.6;
+}
+.benefits-list li::before { content: '✦'; color: #c8f000; flex-shrink: 0; margin-top: 2px; }
+.deliverables-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; margin-top: 2rem; }
+.deliverable-item {
+  padding: 1.2rem; border: 1px solid rgba(200,240,0,0.1); border-radius: var(--radius);
+  font-size: 0.875rem; text-align: center; transition: all var(--transition); background: var(--surface2);
+}
+.deliverable-item:hover { border-color: rgba(200,240,0,0.4); background: rgba(200,240,0,0.05); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+@media(max-width:768px) { .two-col { grid-template-columns: 1fr; gap: 2rem; } }
+
+/* ========================== ABOUT PAGE ========================== */
+.about-hero { padding: 5rem 5% 4rem; }
+.timeline { position: relative; max-width: 700px; margin: 3rem auto 0; }
+.timeline::before {
+  content: ''; position: absolute; left: 1.5rem; top: 0; bottom: 0;
+  width: 1px; background: var(--border);
+}
+.timeline-item { display: flex; gap: 2rem; padding-left: 4.5rem; margin-bottom: 2.5rem; position: relative; }
+.timeline-dot {
+  position: absolute; left: 0.9rem; top: 0.3rem; width: 1.3rem; height: 1.3rem;
+  border-radius: var(--radius); background: #c8f000; border: 3px solid var(--bg);
+  box-shadow: 0 0 12px rgba(200,240,0,0.4);
+}
+.timeline-year { font-size: 0.75rem; color: #c8f000; font-weight: 700; margin-bottom: 0.4rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.timeline-item h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.4rem; }
+.timeline-item p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+.skills-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.skill-tag {
+  padding: 0.4rem 1rem; border-radius: var(--radius);
+  border: 1px solid rgba(200,240,0,0.12); font-size: 0.8rem; color: var(--muted);
+  background: var(--surface2); transition: all var(--transition);
+}
+.skill-tag:hover { border-color: #c8f000; color: #c8f000; background: rgba(200,240,0,0.06); }
+.about-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+.about-stat {
+  text-align: center; padding: 2.2rem; border: 1px solid rgba(200,240,0,0.1);
+  border-top: 2px solid rgba(200,240,0,0.18);
+  border-radius: var(--radius-lg); transition: all var(--transition); background: var(--surface);
+}
+.about-stat:hover { border-color: rgba(200,240,0,0.28); border-top-color: rgba(200,240,0,0.55); box-shadow: 0 16px 48px rgba(0,0,0,0.4); }
+.about-stat .num { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; }
+.about-stat .lbl { font-size: 0.85rem; color: var(--muted); margin-top: 0.3rem; }
+
+/* ========================== PRICING PAGE ========================== */
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+.pricing-card {
+  border: 1px solid rgba(200,240,0,0.1); border-top: 2px solid rgba(200,240,0,0.18);
+  border-radius: var(--radius-lg); padding: 2.5rem;
+  background: var(--surface);
+  position: relative; transition: all var(--transition);
+}
+.pricing-card:hover { transform: translateY(-7px); border-color: rgba(200,240,0,0.28); border-top-color: rgba(200,240,0,0.6); box-shadow: 0 24px 64px rgba(0,0,0,0.55); }
+.pricing-card.featured {
+  border-color: rgba(200,240,0,0.3); border-top: 2px solid #c8f000;
+  background: linear-gradient(160deg, rgba(200,240,0,0.07) 0%, var(--surface) 60%);
+  box-shadow: 0 0 0 1px rgba(200,240,0,0.08), 0 0 60px rgba(200,240,0,0.08);
+}
+.pricing-badge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: #c8f000; color: #080808; padding: 0.3rem 1.1rem;
+  border-radius: var(--radius); font-size: 0.7rem; font-weight: 800;
+  white-space: nowrap; letter-spacing: 0.1em; text-transform: uppercase;
+  box-shadow: 0 0 20px rgba(200,240,0,0.4);
+}
+.pricing-plan { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--muted); margin-bottom: 0.75rem; font-weight: 600; }
+.pricing-price { font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800; line-height: 1; margin-bottom: 0.3rem; }
+.pricing-period { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+.pricing-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; margin-bottom: 2rem; }
+.pricing-features { list-style: none; margin-bottom: 2rem; }
+.pricing-features li {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-size: 0.875rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); color: var(--muted);
+}
+.pricing-features li:last-child { border-bottom: none; }
+.pricing-features li::before { content: '✓'; color: #c8f000; font-weight: 700; flex-shrink: 0; }
+
+/* ========================== BOOKING PAGE ========================== */
+.booking-form {
+  max-width: 680px; margin: 3rem auto 0;
+  background: var(--surface); border: 1px solid rgba(200,240,0,0.1);
+  border-top: 2px solid rgba(200,240,0,0.22);
+  border-radius: var(--radius-lg); padding: 2.8rem;
+}
+.form-group { margin-bottom: 1.6rem; }
+.form-group label { display: block; font-size: 0.72rem; font-weight: 700; margin-bottom: 0.55rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.form-control {
+  width: 100%; padding: 0.9rem 1.1rem; border-radius: var(--radius);
+  border: 1px solid rgba(200,240,0,0.12); background: var(--surface2);
+  color: var(--text); font-family: 'Inter', sans-serif; font-size: 0.92rem;
+  transition: border-color var(--transition), box-shadow var(--transition); outline: none; appearance: none;
+}
+.form-control:focus { border-color: #c8f000; box-shadow: 0 0 0 3px rgba(200,240,0,0.08); }
+select.form-control option { background: var(--surface2); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media(max-width:560px) { .form-row { grid-template-columns: 1fr; } }
+
+/* ========================== CONTACT PAGE ========================== */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+@media(max-width:768px) { .contact-grid { grid-template-columns: 1fr; gap: 2rem; } }
+.contact-info-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+.contact-icon { width: 44px; height: 44px; border-radius: var(--radius); background: var(--surface2); border: 1px solid rgba(200,240,0,0.15); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+.contact-info-item h4 { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
+.contact-info-item p { font-size: 0.85rem; color: var(--muted); }
+
+/* ========================== RESPONSIVE ========================== */
+@media(max-width:768px) {
+  .nav-links { display: none; }
+  nav { padding: 0 4%; }
+  section { padding: 4rem 5%; }
+  .hero-stats { gap: 1.5rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+}
+@media(max-width:480px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .results-grid { grid-template-columns: 1fr; }
+}
+
+/* ========================== SCROLL ANIMATIONS ========================== */
+
+/* Scroll progress bar */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 2px; z-index: 9999;
+  background: linear-gradient(90deg, #c8f000, #e4ff52);
+  width: 0%; transition: width 0.1s linear;
+  box-shadow: 0 0 8px rgba(200,240,0,0.6);
+}
+
+/* Nav shrink on scroll */
+nav.scrolled { height: 56px; background: rgba(8,8,8,0.97); }
+
+/* ── Base reveal states ── */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1),
+              transform 0.75s cubic-bezier(0.22,1,0.36,1);
+  will-change: opacity, transform;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* Directional variants */
+.reveal-left  { opacity: 0; transform: translateX(-50px); transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1); }
+.reveal-right { opacity: 0; transform: translateX(50px);  transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1); }
+.reveal-scale { opacity: 0; transform: scale(0.88);        transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+.reveal-left.visible, .reveal-right.visible, .reveal-scale.visible { opacity: 1; transform: none; }
+
+/* Stagger delays */
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+.reveal-delay-5 { transition-delay: 0.40s; }
+
+/* Parallax layers */
+.parallax-slow  { will-change: transform; }
+.parallax-med   { will-change: transform; }
+.parallax-fast  { will-change: transform; }
+
+/* Glow lines */
+.glow-line { height: 1px; background: linear-gradient(90deg, transparent 0%, rgba(200,240,0,0.3) 30%, #c8f000 50%, rgba(200,240,0,0.3) 70%, transparent 100%); opacity: 0.4; }
+
+/* Animated underline on section titles */
+.section-title .animated-line {
+  display: inline-block; position: relative;
+}
+.section-title .animated-line::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: #c8f000; transition: width 1.2s cubic-bezier(0.22,1,0.36,1);
+  box-shadow: 0 0 8px rgba(200,240,0,0.5);
+}
+.section-title.line-visible .animated-line::after { width: 100%; }
+
+/* Number counter pulse */
+@keyframes countPulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.count-done { animation: countPulse 0.4s ease; }
+
+/* Floating lime dots (decorative scroll elements) */
+.float-dot {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, #c8f000 0%, transparent 70%);
+  pointer-events: none; opacity: 0.12;
+  animation: floatDot 6s ease-in-out infinite;
+}
+@keyframes floatDot {
+  0%,100% { transform: translateY(0) scale(1); opacity: 0.12; }
+  50%      { transform: translateY(-18px) scale(1.1); opacity: 0.2; }
+}
+
+/* Hero line draw */
+@keyframes drawLine {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* Card shimmer on enter */
+@keyframes shimmerIn {
+  from { box-shadow: 0 0 0 1px rgba(200,240,0,0); }
+  50%  { box-shadow: 0 0 30px rgba(200,240,0,0.2); }
+  to   { box-shadow: 0 0 0 1px rgba(200,240,0,0.08); }
+}
+.card-shimmer { animation: shimmerIn 0.9s ease forwards; }
+
+/* Stat number glow */
+@keyframes numGlow {
+  0%   { text-shadow: 0 0 0px rgba(200,240,0,0); }
+  60%  { text-shadow: 0 0 20px rgba(200,240,0,0.5); }
+  100% { text-shadow: 0 0 8px rgba(200,240,0,0.2); }
+}
+.num-glow { animation: numGlow 1s ease forwards; }
+
+/* Section fade-up with clip */
+@keyframes clipUp {
+  from { clip-path: inset(100% 0 0 0); opacity: 0; }
+  to   { clip-path: inset(0% 0 0 0); opacity: 1; }
+}
+.clip-reveal { animation: clipUp 0.9s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* Typing cursor blink */
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* Mobile menu */
+.menu-toggle {
+  display: none; width: 40px; height: 40px; align-items: center; justify-content: center;
+  background: none; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; color: var(--text);
+  font-size: 1.2rem;
+}
+@media(max-width:768px) { .menu-toggle { display: flex; } .btn-nav { display: none; } }
+.mobile-menu {
+  display: none; position: fixed; top: 70px; left: 0; right: 0;
+  background: var(--surface); border-bottom: 1px solid var(--border); z-index: 999;
+  padding: 1.5rem 5%; flex-direction: column; gap: 1rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-size: 1rem; font-weight: 500; color: var(--muted); text-decoration: none; cursor: pointer; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.mobile-menu a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo" onclick="navigate('home')">AYAN SHARMA</div>
+  <div class="nav-links">
+    <a onclick="navigate('home')">Home</a>
+    <a onclick="navigate('services')">Services</a>
+    <a onclick="navigate('about')">About</a>
+    <a onclick="navigate('pricing')">Pricing</a>
+    <a onclick="navigate('contact')">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">☽</button>
+    <button class="btn-nav" onclick="navigate('booking')">Book a Call</button>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="navigate('home');toggleMenu()">Home</a>
+  <a onclick="navigate('services');toggleMenu()">Services</a>
+  <a onclick="navigate('about');toggleMenu()">About</a>
+  <a onclick="navigate('pricing');toggleMenu()">Pricing</a>
+  <a onclick="navigate('booking');toggleMenu()">Book a Call</a>
+  <a onclick="navigate('contact');toggleMenu()">Contact</a>
+</div>
+
+<!-- ========================== HOME PAGE ========================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <canvas id="particles-canvas"></canvas>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-badge">✦ India's Premium Digital Growth Agency</div>
+      <h1 class="hero-title">
+        Transforming Businesses Into<br>
+        <span class="grad-text">Digital Powerhouses</span>
+      </h1>
+      <p class="hero-sub">We help brands grow faster through premium design, marketing, automation, and development services.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="navigate('booking')">Book a Strategy Call →</button>
+        <button class="btn-secondary" onclick="navigate('services')">View Services</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num" data-count="150">0</div><div class="lbl">Clients Served</div></div>
+        <div class="hero-stat"><div class="num" data-count="3">0</div><div class="lbl" style="white-space:nowrap">Years Experience</div></div>
+        <div class="hero-stat"><div class="num" data-count="98">0</div><div class="lbl" style="white-space:nowrap">% Satisfaction</div></div>
+        <div class="hero-stat"><div class="num" data-count="9">0</div><div class="lbl">Services</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUSTED BY -->
+  <div class="trusted">
+    <p class="trusted-label">Trusted by growing brands worldwide</p>
+    <div class="logo-track">
+      <div class="logo-inner">
+        <span class="logo-item">TechVision</span>
+        <span class="logo-item">LaunchPad</span>
+        <span class="logo-item">GrowthHQ</span>
+        <span class="logo-item">Nexus Media</span>
+        <span class="logo-item">ScaleUp</span>
+        <span class="logo-item">BrandForge</span>
+        <span class="logo-item">CloudStack</span>
+        <span class="logo-item">Velociti</span>
+        <!-- duplicate for seamless loop -->
+        <span class="logo-item">TechVision</span>
+        <span class="logo-item">LaunchPad</span>
+        <span class="logo-item">GrowthHQ</span>
+        <span class="logo-item">Nexus Media</span>
+        <span class="logo-item">ScaleUp</span>
+        <span class="logo-item">BrandForge</span>
+        <span class="logo-item">CloudStack</span>
+        <span class="logo-item">Velociti</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES PREVIEW -->
+  <section>
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Premium Services for<br><span class="grad-text">Ambitious Brands</span></h2>
+    <p class="section-sub">Nine specialized services. One vision: to turn your business into a market leader.</p>
+    <div class="services-grid">
+      <div class="service-card reveal" onclick="navigate('service-design')">
+        <div class="service-icon">🎨</div>
+        <h3>Graphic Design</h3>
+        <p>Logos, brand identity, ad creatives, and UI graphics that command attention.</p>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-card reveal reveal-delay-1" onclick="navigate('service-video')">
+        <div class="service-icon">🎬</div>
+        <h3>Video Editing</h3>
+        <p>YouTube, reels, TikTok, and ad content with motion graphics and color grading.</p>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-card reveal reveal-delay-2" onclick="navigate('service-copy')">
+        <div class="service-icon">✍️</div>
+        <h3>Copywriting & Ghostwriting</h3>
+        <p>Sales pages, LinkedIn content, email sequences, and VSL scripts that convert.</p>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-card reveal reveal-delay-3" onclick="navigate('service-social')">
+        <div class="service-icon">📱</div>
+        <h3>Social Media Management</h3>
+        <p>Instagram, LinkedIn growth, content strategy, and community management.</p>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-card reveal" onclick="navigate('service-seo')">
+        <div class="service-icon">🔍</div>
+        <h3>SEO Optimization</h3>
+        <p>Technical, on-page, off-page SEO, and keyword research to dominate rankings.</p>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-card reveal reveal-delay-1" onclick="navigate('service-email')">
+        <div class="service-icon">📧</div>
+        <h3>Email Marketing & Funnels</h3>
+        <p>Lead magnets, automation, sales funnels, and CRM integrations that drive revenue.</p>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-card reveal reveal-delay-2" onclick="navigate('service-landing')">
+        <div class="service-icon">🚀</div>
+        <h3>Landing Page Building</h3>
+        <p>High-converting pages, A/B testing, and conversion tracking that scales.</p>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-card reveal reveal-delay-3" onclick="navigate('service-web')">
+        <div class="service-icon">💻</div>
+        <h3>Website Development</h3>
+        <p>Business, SaaS, and e-commerce sites built for speed, beauty, and conversions.</p>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-card reveal" onclick="navigate('service-nocode')">
+        <div class="service-icon">⚡</div>
+        <h3>No-Code App Development</h3>
+        <p>MVP apps, client portals, and automation systems with Bubble, FlutterFlow, and Webflow.</p>
+        <div class="service-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-line"></div>
+
+  <!-- RESULTS -->
+  <section>
+    <div class="section-label">Results</div>
+    <h2 class="section-title">Numbers That<br><span class="grad-text">Speak for Themselves</span></h2>
+    <div class="results-grid">
+      <div class="result-card reveal">
+        <span class="result-tag">Revenue Growth</span>
+        <div class="result-num grad-text">+340%</div>
+        <p>Average revenue increase for clients in the first 6 months of working with us.</p>
+      </div>
+      <div class="result-card reveal reveal-delay-1">
+        <span class="result-tag">Audience Growth</span>
+        <div class="result-num grad-text">120K+</div>
+        <p>Combined social media followers built across all managed client accounts last year.</p>
+      </div>
+      <div class="result-card reveal reveal-delay-2">
+        <span class="result-tag">Conversions</span>
+        <div class="result-num grad-text">4.7×</div>
+        <p>Average conversion rate improvement on landing pages we design and optimize.</p>
+      </div>
+      <div class="result-card reveal reveal-delay-3">
+        <span class="result-tag">Client Retention</span>
+        <div class="result-num grad-text">94%</div>
+        <p>Clients who continue working with us beyond their first project or retainer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section style="background: var(--surface); margin: 0;">
+    <div class="section-label">Why Ayan Sharma</div>
+    <h2 class="section-title">Built Different.<br><span class="grad-text">Results Different.</span></h2>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🎯</div>
+        <h3>Strategy-First Approach</h3>
+        <p>Every deliverable is rooted in business strategy, not just aesthetics. We think before we build.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">⚡</div>
+        <h3>Fast Turnaround</h3>
+        <p>Aggressive timelines without compromising quality. Speed is a competitive advantage we give you.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">📊</div>
+        <h3>Data-Driven Decisions</h3>
+        <p>Every decision backed by analytics, A/B tests, and measurable KPIs. No guesswork.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">🤝</div>
+        <h3>Transparent Communication</h3>
+        <p>Weekly reports, direct access to your team, and zero agency bloat. You always know the score.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">🏆</div>
+        <h3>Premium Quality</h3>
+        <p>Work that positions you as a market leader—not a follower. We refuse to produce mediocre output.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">🔄</div>
+        <h3>End-to-End Execution</h3>
+        <p>From strategy to delivery. One agency for design, development, marketing, and growth.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section>
+    <div class="section-label">How We Work</div>
+    <h2 class="section-title">A Process Built for<br><span class="grad-text">Predictable Growth</span></h2>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="process-num">01</div>
+        <div class="why-icon">🔍</div>
+        <h3>Discovery</h3>
+        <p>Deep-dive into your brand, goals, market position, and competitors to uncover the real opportunity.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="process-num">02</div>
+        <div class="why-icon">🗺️</div>
+        <h3>Strategy</h3>
+        <p>Build a custom roadmap with clear milestones, deliverables, and KPIs specific to your growth goals.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="process-num">03</div>
+        <div class="why-icon">⚙️</div>
+        <h3>Execution</h3>
+        <p>Our team executes at full speed—design, copy, development, and campaigns—with regular updates.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="process-num">04</div>
+        <div class="why-icon">📈</div>
+        <h3>Growth</h3>
+        <p>Analyze results, optimize, scale what works. A continuous cycle of improvement and acceleration.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="glow-line"></div>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="section-label">Client Stories</div>
+    <h2 class="section-title">What Our Clients<br><span class="grad-text">Actually Say</span></h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Ayan's team completely transformed our digital presence. Revenue up 280% in 4 months. The quality of work is genuinely world-class."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RK</div>
+          <div><div class="testi-name">Rahul Kapoor</div><div class="testi-role">Founder, TechVision India</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The landing pages they built converted at 6.2%. Our previous agency got us 1.4%. I only wish I'd found Ayan sooner."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SP</div>
+          <div><div class="testi-name">Sneha Patel</div><div class="testi-role">CEO, GrowthHQ</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"From brand identity to full website launch in 3 weeks. The attention to detail, the communication, everything exceeded expectations."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AM</div>
+          <div><div class="testi-name">Arjun Mehta</div><div class="testi-role">Founder, LaunchPad</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Questions, <span class="grad-text">Answered</span></h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)">
+          How quickly can you start on a project?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Typically within 3–5 business days of signing. For urgent projects, we have a fast-track onboarding option. We'll align timelines during the strategy call.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)">
+          Do you work with international clients?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Absolutely. We work with clients across India, the US, UK, UAE, and Australia. All communication happens async via Slack and Notion, with weekly video calls.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)">
+          What's included in a strategy call?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">A 45-minute deep-dive into your business goals, current challenges, and growth opportunities. You'll leave with a clear action plan—even if you don't hire us.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)">
+          Can I hire you for a single service?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Yes. While bundled services offer the best results, we take on focused projects for individual services like SEO, landing pages, or social media management.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFAQ(this)">
+          What makes your pricing different from freelancers?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">You're not paying for one person's time—you're paying for a strategic team, systems, processes, and accountability. The ROI on premium agency work far exceeds the cost.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="section-label" style="text-align:center">Ready to Scale?</div>
+    <h2 class="section-title" style="text-align:center">Let's Build Something<br><span class="grad-text">Extraordinary</span></h2>
+    <p class="section-sub" style="margin: 0 auto 2.5rem; text-align:center">One strategy call is all it takes. We'll map out exactly how to grow your business—no obligation.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <button class="btn-primary" onclick="navigate('booking')">Book Free Strategy Call →</button>
+      <button class="btn-secondary" onclick="navigate('contact')">Send a Message</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">AYAN SHARMA</div>
+        <p>India's premium digital growth agency. Helping brands scale through design, marketing, and technology.</p>
+        <div class="social-links" style="margin-top:1.2rem">
+          <a class="social-link" title="LinkedIn">in</a>
+          <a class="social-link" title="Instagram">ig</a>
+          <a class="social-link" title="Twitter">𝕏</a>
+          <a class="social-link" title="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a onclick="navigate('service-design')">Graphic Design</a>
+        <a onclick="navigate('service-video')">Video Editing</a>
+        <a onclick="navigate('service-copy')">Copywriting</a>
+        <a onclick="navigate('service-social')">Social Media</a>
+        <a onclick="navigate('service-seo')">SEO</a>
+      </div>
+      <div class="footer-col">
+        <h4>More Services</h4>
+        <a onclick="navigate('service-email')">Email Marketing</a>
+        <a onclick="navigate('service-landing')">Landing Pages</a>
+        <a onclick="navigate('service-web')">Web Development</a>
+        <a onclick="navigate('service-nocode')">No-Code Apps</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a onclick="navigate('about')">About Ayan</a>
+        <a onclick="navigate('pricing')">Pricing</a>
+        <a onclick="navigate('booking')">Book a Call</a>
+        <a onclick="navigate('contact')">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Ayan Sharma. All rights reserved.</p>
+      <p style="color:var(--muted)">Built with precision. Powered by ambition.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ========================== SERVICES LIST PAGE ========================== -->
+<div class="page" id="page-services">
+  <section>
+    <div class="section-label">All Services</div>
+    <h1 class="section-title">Nine Services.<br><span class="grad-text">One Goal: Your Growth.</span></h1>
+    <p class="section-sub" style="margin-bottom:3rem">Each service is a standalone powerhouse. Together, they build unbeatable brands.</p>
+    <div class="services-grid">
+      <div class="service-card" onclick="navigate('service-design')"><div class="service-icon">🎨</div><h3>Graphic Design</h3><p>Brand identity, ad creatives, social media graphics, and packaging design.</p><div class="service-arrow">→</div></div>
+      <div class="service-card" onclick="navigate('service-video')"><div class="service-icon">🎬</div><h3>Video Editing</h3><p>YouTube, reels, TikTok, podcasts, ads with motion graphics and color grading.</p><div class="service-arrow">→</div></div>
+      <div class="service-card" onclick="navigate('service-copy')"><div class="service-icon">✍️</div><h3>Copywriting & Ghostwriting</h3><p>Sales pages, LinkedIn, email sequences, VSL scripts, and personal branding.</p><div class="service-arrow">→</div></div>
+      <div class="service-card" onclick="navigate('service-social')"><div class="service-icon">📱</div><h3>Social Media Management</h3><p>Instagram, LinkedIn, content strategy, calendars, and analytics.</p><div class="service-arrow">→</div></div>
+      <div class="service-card" onclick="navigate('service-seo')"><div class="service-icon">🔍</div><h3>SEO Optimization</h3><p>Technical, on-page, off-page, local SEO, keyword research, and audits.</p><div class="service-arrow">→</div></div>
+      <div class="service-card" onclick="navigate('service-email')"><div class="service-icon">📧</div><h3>Email Marketing & Funnels</h3><p>Lead magnets, automation, funnels, CRM integrations, and journeys.</p><div class="service-arrow">→</div></div>
+      <div class="service-card" onclick="navigate('service-landing')"><div class="service-icon">🚀</div><h3>Landing Page Building</h3><p>High-converting pages, A/B testing, webinar pages, and tracking.</p><div class="service-arrow">→</div></div>
+      <div class="service-card" onclick="navigate('service-web')"><div class="service-icon">💻</div><h3>Website Development</h3><p>Business, SaaS, e-commerce, and custom web applications.</p><div class="service-arrow">→</div></div>
+      <div class="service-card" onclick="navigate('service-nocode')"><div class="service-icon">⚡</div><h3>No-Code App Development</h3><p>MVPs, client portals, marketplace apps, and automation systems.</p><div class="service-arrow">→</div></div>
+    </div>
+  </section>
+  <div class="cta-section">
+    <h2 class="section-title" style="text-align:center">Not sure which service fits?<br><span class="grad-text">Let's figure it out together.</span></h2>
+    <div style="display:flex;gap:1rem;justify-content:center;margin-top:2rem">
+      <button class="btn-primary" onclick="navigate('booking')">Book a Free Strategy Call →</button>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-bottom"><p>© 2025 Ayan Sharma</p><button class="btn-secondary" onclick="navigate('home')" style="padding:0.5rem 1rem;font-size:0.85rem">← Back to Home</button></div>
+  </footer>
+</div>
+
+<!-- ========================== SERVICE: GRAPHIC DESIGN ========================== -->
+<div class="page" id="page-service-design">
+  <div class="service-hero">
+    <button class="back-btn" onclick="navigate('services')">← All Services</button>
+    <div class="section-label">Service 01</div>
+    <h1>Graphic Design That<br><span class="grad-text">Builds Empires</span></h1>
+    <p>Your visual identity is your first impression—and your most persistent one. We design brands that command premium positioning and instant recognition.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <button class="btn-primary" onclick="navigate('booking')">Start a Design Project →</button>
+      <button class="btn-secondary" onclick="navigate('pricing')">View Pricing</button>
+    </div>
+  </div>
+  <section>
+    <div class="two-col">
+      <div>
+        <div class="section-label">What We Create</div>
+        <h2 class="section-title" style="font-size:clamp(1.8rem,4vw,2.5rem)">Every Visual Asset<br>Your Brand Needs</h2>
+        <div class="features-grid" style="grid-template-columns:1fr 1fr;margin-top:1.5rem">
+          <div class="feature-pill"><span>🏷️</span> Logo Design</div>
+          <div class="feature-pill"><span>🎨</span> Brand Identity</div>
+          <div class="feature-pill"><span>📱</span> Social Media</div>
+          <div class="feature-pill"><span>📢</span> Ad Creatives</div>
+          <div class="feature-pill"><span>📊</span> Presentations</div>
+          <div class="feature-pill"><span>📦</span> Packaging</div>
+          <div class="feature-pill"><span>🖼️</span> Thumbnails</div>
+          <div class="feature-pill"><span>🖥️</span> UI Graphics</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Business Benefits</div>
+        <h2 class="section-title" style="font-size:clamp(1.8rem,4vw,2.5rem)">Why Great Design<br>Makes More Money</h2>
+        <ul class="benefits-list">
+          <li>Premium visuals justify premium pricing—customers pay more for polished brands.</li>
+          <li>Consistent brand identity builds trust faster and reduces the sales cycle.</li>
+          <li>High-quality ad creatives directly increase CTR and lower cost per acquisition.</li>
+          <li>Professional design signals credibility—critical for enterprise and investor conversations.</li>
+          <li>Strong visual identity creates brand recall, reducing future marketing costs.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--surface);margin:0">
+    <div class="section-label">Our Process</div>
+    <h2 class="section-title">From Brief to<br><span class="grad-text">Brand-Defining Work</span></h2>
+    <div class="process-steps">
+      <div class="process-step"><div class="process-num">01</div><h3>Discovery Brief</h3><p>We learn your audience, competitors, and brand personality through a structured questionnaire.</p></div>
+      <div class="process-step"><div class="process-num">02</div><h3>Concept Development</h3><p>3 unique creative directions presented with rationale. You choose the direction that resonates most.</p></div>
+      <div class="process-step"><div class="process-num">03</div><h3>Design Refinement</h3><p>Two rounds of revisions to perfect every detail—typography, color, spacing, and application.</p></div>
+      <div class="process-step"><div class="process-num">04</div><h3>Delivery & Handoff</h3><p>All files in every format you'll ever need: AI, EPS, SVG, PNG, PDF with full usage guidelines.</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="section-label">Deliverables</div>
+    <h2 class="section-title">You Get<br><span class="grad-text">Everything</span></h2>
+    <div class="deliverables-grid">
+      <div class="deliverable-item">📁 Brand Style Guide</div>
+      <div class="deliverable-item">🖼️ All File Formats</div>
+      <div class="deliverable-item">🎨 Color Palette</div>
+      <div class="deliverable-item">✒️ Typography System</div>
+      <div class="deliverable-item">📱 Social Templates</div>
+      <div class="deliverable-item">📧 Email Signature</div>
+      <div class="deliverable-item">📊 Presentation Deck</div>
+      <div class="deliverable-item">♾️ Unlimited Revisions*</div>
+    </div>
+  </section>
+  <div class="cta-section"><h2 class="section-title" style="text-align:center">Ready for a brand that<br><span class="grad-text">commands attention?</span></h2><div style="display:flex;gap:1rem;justify-content:center;margin-top:2rem"><button class="btn-primary" onclick="navigate('booking')">Book a Strategy Call →</button></div></div>
+  <footer><div class="footer-bottom"><p>© 2025 Ayan Sharma</p><button class="btn-secondary" onclick="navigate('services')" style="padding:0.5rem 1rem;font-size:0.85rem">← All Services</button></div></footer>
+</div>
+
+<!-- ========================== SERVICE: VIDEO EDITING ========================== -->
+<div class="page" id="page-service-video">
+  <div class="service-hero">
+    <button class="back-btn" onclick="navigate('services')">← All Services</button>
+    <div class="section-label">Service 02</div>
+    <h1>Video Content That<br><span class="grad-text">Drives Growth</span></h1>
+    <p>Video is the highest-converting content format on the internet. We produce, edit, and optimize video that builds audiences, generates leads, and drives sales.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap"><button class="btn-primary" onclick="navigate('booking')">Start a Video Project →</button></div>
+  </div>
+  <section>
+    <div class="two-col">
+      <div>
+        <div class="section-label">What We Edit</div>
+        <h2 class="section-title" style="font-size:clamp(1.8rem,4vw,2.5rem)">Every Video Format<br>Your Brand Needs</h2>
+        <div class="features-grid" style="grid-template-columns:1fr 1fr;margin-top:1.5rem">
+          <div class="feature-pill"><span>▶️</span> YouTube Editing</div>
+          <div class="feature-pill"><span>📱</span> Short Form</div>
+          <div class="feature-pill"><span>🎞️</span> Reels</div>
+          <div class="feature-pill"><span>🎵</span> TikTok</div>
+          <div class="feature-pill"><span>📢</span> Video Ads</div>
+          <div class="feature-pill"><span>🎙️</span> Podcast Editing</div>
+          <div class="feature-pill"><span>✨</span> Motion Graphics</div>
+          <div class="feature-pill"><span>🎨</span> Color Grading</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Why Video Wins</div>
+        <h2 class="section-title" style="font-size:clamp(1.8rem,4vw,2.5rem)">How Video Drives<br>Business Results</h2>
+        <ul class="benefits-list">
+          <li>Video content generates 1200% more shares than text and images combined.</li>
+          <li>Landing pages with video see up to 80% higher conversion rates.</li>
+          <li>Short-form video has the highest ROI of any content marketing format in 2025.</li>
+          <li>YouTube SEO drives long-term organic traffic that compounds over years.</li>
+          <li>Video ads consistently outperform static ads across Meta, Google, and TikTok.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--surface);margin:0">
+    <div class="section-label">Process</div>
+    <h2 class="section-title">Raw Footage to<br><span class="grad-text">Viral-Ready Content</span></h2>
+    <div class="process-steps">
+      <div class="process-step"><div class="process-num">01</div><h3>Content Strategy</h3><p>We align editing style, pacing, and hooks with your specific platform and audience goals.</p></div>
+      <div class="process-step"><div class="process-num">02</div><h3>Edit & Polish</h3><p>Cuts, transitions, captions, b-roll, music, and sound design. Every second is intentional.</p></div>
+      <div class="process-step"><div class="process-num">03</div><h3>Motion & Graphics</h3><p>Custom animated titles, lower thirds, and motion graphics that elevate production value.</p></div>
+      <div class="process-step"><div class="process-num">04</div><h3>Deliver & Optimize</h3><p>Platform-optimized exports with thumbnail design, titles, and descriptions included.</p></div>
+    </div>
+  </section>
+  <div class="cta-section"><h2 class="section-title" style="text-align:center">Ready for video content that<br><span class="grad-text">actually converts?</span></h2><div style="display:flex;gap:1rem;justify-content:center;margin-top:2rem"><button class="btn-primary" onclick="navigate('booking')">Book a Strategy Call →</button></div></div>
+  <footer><div class="footer-bottom"><p>© 2025 Ayan Sharma</p><button class="btn-secondary" onclick="navigate('services')" style="padding:0.5rem 1rem;font-size:0.85rem">← All Services</button></div></footer>
+</div>
+
+<!-- ========================== SERVICE: COPYWRITING ========================== -->
+<div class="page" id="page-service-copy">
+  <div class="service-hero">
+    <button class="back-btn" onclick="navigate('services')">← All Services</button>
+    <div class="section-label">Service 03</div>
+    <h1>Words That Sell.<br><span class="grad-text">Content That Builds.</span></h1>
+    <p>Exceptional copy is the difference between a business that struggles and one that scales. We write words that move people to action and build authority in any market.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap"><button class="btn-primary" onclick="navigate('booking')">Start a Copy Project →</button></div>
+  </div>
+  <section>
+    <div class="two-col">
+      <div>
+        <div class="section-label">What We Write</div>
+        <div class="features-grid" style="grid-template-columns:1fr 1fr;margin-top:1rem">
+          <div class="feature-pill"><span>💰</span> Sales Pages</div>
+          <div class="feature-pill"><span>📝</span> Blog Content</div>
+          <div class="feature-pill"><span>💼</span> LinkedIn Posts</div>
+          <div class="feature-pill"><span>📧</span> Email Sequences</div>
+          <div class="feature-pill"><span>🚀</span> Landing Pages</div>
+          <div class="feature-pill"><span>📢</span> Ad Copy</div>
+          <div class="feature-pill"><span>🎬</span> VSL Scripts</div>
+          <div class="feature-pill"><span>👤</span> Personal Branding</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Why Words Matter</div>
+        <ul class="benefits-list" style="margin-top:1rem">
+          <li>Great sales copy can increase revenue 3–5× without changing your offer or ad spend.</li>
+          <li>Email sequences built on conversion psychology generate consistent, passive revenue.</li>
+          <li>LinkedIn ghostwriting builds personal authority that attracts inbound leads for years.</li>
+          <li>Ad copy that speaks to pain points directly reduces CPL and increases ROAS.</li>
+          <li>VSL scripts with proven frameworks convert cold traffic into paying clients.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="cta-section"><h2 class="section-title" style="text-align:center">Ready for copy that<br><span class="grad-text">closes clients?</span></h2><div style="display:flex;gap:1rem;justify-content:center;margin-top:2rem"><button class="btn-primary" onclick="navigate('booking')">Book a Strategy Call →</button></div></div>
+  <footer><div class="footer-bottom"><p>© 2025 Ayan Sharma</p><button class="btn-secondary" onclick="navigate('services')" style="padding:0.5rem 1rem;font-size:0.85rem">← All Services</button></div></footer>
+</div>
+
+<!-- ========================== SERVICE: SOCIAL MEDIA ========================== -->
+<div class="page" id="page-service-social">
+  <div class="service-hero">
+    <button class="back-btn" onclick="navigate('services')">← All Services</button>
+    <div class="section-label">Service 04</div>
+    <h1>Social Media That<br><span class="grad-text">Grows Your Brand</span></h1>
+    <p>Consistent, strategic social media management that builds authority, grows your audience, and generates inbound leads around the clock.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap"><button class="btn-primary" onclick="navigate('booking')">Grow My Social →</button></div>
+  </div>
+  <section>
+    <div class="two-col">
+      <div>
+        <div class="section-label">What We Manage</div>
+        <div class="features-grid" style="grid-template-columns:1fr 1fr;margin-top:1rem">
+          <div class="feature-pill"><span>📸</span> Instagram Growth</div>
+          <div class="feature-pill"><span>💼</span> LinkedIn Management</div>
+          <div class="feature-pill"><span>📅</span> Content Strategy</div>
+          <div class="feature-pill"><span>🗓️</span> Content Calendar</div>
+          <div class="feature-pill"><span>👥</span> Community Mgmt</div>
+          <div class="feature-pill"><span>👤</span> Personal Branding</div>
+          <div class="feature-pill"><span>📊</span> Analytics Reports</div>
+          <div class="feature-pill"><span>📢</span> Paid Ad Support</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Why It Works</div>
+        <ul class="benefits-list" style="margin-top:1rem">
+          <li>Consistent posting builds algorithm trust—increasing organic reach over time.</li>
+          <li>Personal branding on LinkedIn creates warm inbound leads without cold outreach.</li>
+          <li>Strategic content calendars ensure you never miss a trend or audience touchpoint.</li>
+          <li>Community management converts followers into loyal, paying brand advocates.</li>
+          <li>Monthly analytics reports let us double down on what works and cut what doesn't.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="cta-section"><h2 class="section-title" style="text-align:center">Ready to turn followers<br><span class="grad-text">into clients?</span></h2><div style="display:flex;gap:1rem;justify-content:center;margin-top:2rem"><button class="btn-primary" onclick="navigate('booking')">Book a Strategy Call →</button></div></div>
+  <footer><div class="footer-bottom"><p>© 2025 Ayan Sharma</p><button class="btn-secondary" onclick="navigate('services')" style="padding:0.5rem 1rem;font-size:0.85rem">← All Services</button></div></footer>
+</div>
+
+<!-- ========================== SERVICE: SEO ========================== -->
+<div class="page" id="page-service-seo">
+  <div class="service-hero">
+    <button class="back-btn" onclick="navigate('services')">← All Services</button>
+    <div class="section-label">Service 05</div>
+    <h1>SEO That Puts You<br><span class="grad-text">At The Top</span></h1>
+    <p>Rank higher, get found faster, and dominate your market. Our data-driven SEO strategy drives organic traffic that compounds month after month.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap"><button class="btn-primary" onclick="navigate('booking')">Start Ranking →</button></div>
+  </div>
+  <section>
+    <div class="two-col">
+      <div>
+        <div class="section-label">What We Do</div>
+        <div class="features-grid" style="grid-template-columns:1fr 1fr;margin-top:1rem">
+          <div class="feature-pill"><span>⚙️</span> Technical SEO</div>
+          <div class="feature-pill"><span>📄</span> On-Page SEO</div>
+          <div class="feature-pill"><span>🔗</span> Off-Page SEO</div>
+          <div class="feature-pill"><span>🔍</span> Keyword Research</div>
+          <div class="feature-pill"><span>📍</span> Local SEO</div>
+          <div class="feature-pill"><span>📝</span> Content SEO</div>
+          <div class="feature-pill"><span>🔎</span> Website Audits</div>
+          <div class="feature-pill"><span>📈</span> Rank Tracking</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">The Compound Effect</div>
+        <ul class="benefits-list" style="margin-top:1rem">
+          <li>Organic traffic is free traffic—SEO investment has the highest long-term ROI of any channel.</li>
+          <li>Page 1 rankings capture 71% of search traffic clicks—page 2 gets almost none.</li>
+          <li>Technical SEO fixes compound: faster sites, better Core Web Vitals, higher rankings.</li>
+          <li>Local SEO drives high-intent customers directly to your door or booking page.</li>
+          <li>Content SEO builds topical authority that signals trust to Google for years.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="cta-section"><h2 class="section-title" style="text-align:center">Ready to dominate<br><span class="grad-text">search results?</span></h2><div style="display:flex;gap:1rem;justify-content:center;margin-top:2rem"><button class="btn-primary" onclick="navigate('booking')">Book a Free SEO Audit →</button></div></div>
+  <footer><div class="footer-bottom"><p>© 2025 Ayan Sharma</p><button class="btn-secondary" onclick="navigate('services')" style="padding:0.5rem 1rem;font-size:0.85rem">← All Services</button></div></footer>
+</div>
+
+<!-- ========================== SERVICE: EMAIL ========================== -->
+<div class="page" id="page-service-email">
+  <div class="service-hero">
+    <button class="back-btn" onclick="navigate('services')">← All Services</button>
+    <div class="section-label">Service 06</div>
+    <h1>Email Systems That<br><span class="grad-text">Print Revenue</span></h1>
+    <p>The money is in the list—and the system behind it. We build automated email and funnel ecosystems that nurture leads and convert them on autopilot.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap"><button class="btn-primary" onclick="navigate('booking')">Build My Funnel →</button></div>
+  </div>
+  <section>
+    <div class="two-col">
+      <div>
+        <div class="section-label">What We Build</div>
+        <div class="features-grid" style="grid-template-columns:1fr 1fr;margin-top:1rem">
+          <div class="feature-pill"><span>🧲</span> Lead Magnets</div>
+          <div class="feature-pill"><span>⚙️</span> Email Automation</div>
+          <div class="feature-pill"><span>🔄</span> Sales Funnels</div>
+          <div class="feature-pill"><span>📰</span> Newsletter Systems</div>
+          <div class="feature-pill"><span>🔌</span> CRM Integration</div>
+          <div class="feature-pill"><span>🗺️</span> Customer Journeys</div>
+          <div class="feature-pill"><span>📊</span> Conversion Optim.</div>
+          <div class="feature-pill"><span>🧪</span> A/B Testing</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Why Email Wins</div>
+        <ul class="benefits-list" style="margin-top:1rem">
+          <li>Email marketing delivers $42 return for every $1 spent—the highest ROI of any digital channel.</li>
+          <li>Automated sequences work 24/7, converting leads while you sleep.</li>
+          <li>Your email list is an asset you own—unlike social media followers, it can't be taken away.</li>
+          <li>Segmented campaigns generate 760% more revenue than one-size-fits-all blasts.</li>
+          <li>A strong CRM integration keeps your pipeline organized and your team aligned.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="cta-section"><h2 class="section-title" style="text-align:center">Ready for revenue<br><span class="grad-text">on autopilot?</span></h2><div style="display:flex;gap:1rem;justify-content:center;margin-top:2rem"><button class="btn-primary" onclick="navigate('booking')">Book a Strategy Call →</button></div></div>
+  <footer><div class="footer-bottom"><p>© 2025 Ayan Sharma</p><button class="btn-secondary" onclick="navigate('services')" style="padding:0.5rem 1rem;font-size:0.85rem">← All Services</button></div></footer>
+</div>
+
+<!-- ========================== SERVICE: LANDING PAGES ========================== -->
+<div class="page" id="page-service-landing">
+  <div class="service-hero">
+    <button class="back-btn" onclick="navigate('services')">← All Services</button>
+    <div class="section-label">Service 07</div>
+    <h1>Landing Pages That<br><span class="grad-text">Convert at Scale</span></h1>
+    <p>A great landing page is the highest-leverage asset in your marketing stack. We build pages scientifically engineered to turn visitors into leads, and leads into buyers.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap"><button class="btn-primary" onclick="navigate('booking')">Build My Page →</button></div>
+  </div>
+  <section>
+    <div class="two-col">
+      <div>
+        <div class="section-label">What We Build</div>
+        <div class="features-grid" style="grid-template-columns:1fr 1fr;margin-top:1rem">
+          <div class="feature-pill"><span>🚀</span> Lead Gen Pages</div>
+          <div class="feature-pill"><span>💰</span> Sales Pages</div>
+          <div class="feature-pill"><span>🎙️</span> Webinar Pages</div>
+          <div class="feature-pill"><span>📦</span> Product Launch</div>
+          <div class="feature-pill"><span>🧪</span> A/B Testing</div>
+          <div class="feature-pill"><span>📊</span> Conversion Track.</div>
+          <div class="feature-pill"><span>⚡</span> Speed Optimization</div>
+          <div class="feature-pill"><span>📱</span> Mobile-First</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">The ROI</div>
+        <ul class="benefits-list" style="margin-top:1rem">
+          <li>Our average client sees a 4.7× improvement in landing page conversion rates.</li>
+          <li>Faster pages alone boost conversions—every 1 second delay costs 7% in conversions.</li>
+          <li>A/B testing is built into our process, ensuring continuous improvement over time.</li>
+          <li>Conversion tracking gives you clear ROI data to scale ad spend with confidence.</li>
+          <li>Optimized pages lower your customer acquisition cost across every paid channel.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="cta-section"><h2 class="section-title" style="text-align:center">Ready for a page that<br><span class="grad-text">actually converts?</span></h2><div style="display:flex;gap:1rem;justify-content:center;margin-top:2rem"><button class="btn-primary" onclick="navigate('booking')">Book a Strategy Call →</button></div></div>
+  <footer><div class="footer-bottom"><p>© 2025 Ayan Sharma</p><button class="btn-secondary" onclick="navigate('services')" style="padding:0.5rem 1rem;font-size:0.85rem">← All Services</button></div></footer>
+</div>
+
+<!-- ========================== SERVICE: WEB DEV ========================== -->
+<div class="page" id="page-service-web">
+  <div class="service-hero">
+    <button class="back-btn" onclick="navigate('services')">← All Services</button>
+    <div class="section-label">Service 08</div>
+    <h1>Websites Built for<br><span class="grad-text">Performance & Profit</span></h1>
+    <p>Beautiful doesn't mean effective. We engineer websites that are fast, conversion-optimized, and scalable—built to be your best-performing sales asset.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap"><button class="btn-primary" onclick="navigate('booking')">Build My Website →</button></div>
+  </div>
+  <section>
+    <div class="two-col">
+      <div>
+        <div class="section-label">What We Build</div>
+        <div class="features-grid" style="grid-template-columns:1fr 1fr;margin-top:1rem">
+          <div class="feature-pill"><span>🏢</span> Business Sites</div>
+          <div class="feature-pill"><span>💼</span> Portfolio Sites</div>
+          <div class="feature-pill"><span>🏭</span> Agency Websites</div>
+          <div class="feature-pill"><span>⚡</span> SaaS Websites</div>
+          <div class="feature-pill"><span>🛒</span> E-Commerce</div>
+          <div class="feature-pill"><span>🔧</span> Web Applications</div>
+          <div class="feature-pill"><span>📱</span> Responsive Design</div>
+          <div class="feature-pill"><span>🚀</span> Performance Optim.</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Why It Matters</div>
+        <ul class="benefits-list" style="margin-top:1rem">
+          <li>75% of users judge business credibility based on website design alone.</li>
+          <li>Sub-2-second load times dramatically improve bounce rate and SEO rankings.</li>
+          <li>Mobile-first design captures the 60%+ of web traffic that comes from phones.</li>
+          <li>Custom web applications reduce operational costs and streamline business processes.</li>
+          <li>CMS integration means your team can update content without developer dependency.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="cta-section"><h2 class="section-title" style="text-align:center">Ready for a website that<br><span class="grad-text">works as hard as you do?</span></h2><div style="display:flex;gap:1rem;justify-content:center;margin-top:2rem"><button class="btn-primary" onclick="navigate('booking')">Book a Strategy Call →</button></div></div>
+  <footer><div class="footer-bottom"><p>© 2025 Ayan Sharma</p><button class="btn-secondary" onclick="navigate('services')" style="padding:0.5rem 1rem;font-size:0.85rem">← All Services</button></div></footer>
+</div>
+
+<!-- ========================== SERVICE: NO-CODE ========================== -->
+<div class="page" id="page-service-nocode">
+  <div class="service-hero">
+    <button class="back-btn" onclick="navigate('services')">← All Services</button>
+    <div class="section-label">Service 09</div>
+    <h1>No-Code Apps Built<br><span class="grad-text">Fast. Without Limits.</span></h1>
+    <p>Launch your product in weeks, not months. We build powerful, scalable apps with Bubble, FlutterFlow, Webflow, and Supabase—at a fraction of traditional dev costs.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap"><button class="btn-primary" onclick="navigate('booking')">Launch My App →</button></div>
+  </div>
+  <section>
+    <div class="two-col">
+      <div>
+        <div class="section-label">What We Build</div>
+        <div class="features-grid" style="grid-template-columns:1fr 1fr;margin-top:1rem">
+          <div class="feature-pill"><span>🚀</span> MVP Development</div>
+          <div class="feature-pill"><span>💡</span> Startup Products</div>
+          <div class="feature-pill"><span>🔧</span> Internal Tools</div>
+          <div class="feature-pill"><span>🏢</span> Client Portals</div>
+          <div class="feature-pill"><span>🛒</span> Marketplace Apps</div>
+          <div class="feature-pill"><span>⚙️</span> Automation Systems</div>
+          <div class="feature-pill"><span>🫧</span> Bubble.io</div>
+          <div class="feature-pill"><span>🌊</span> Webflow + Supabase</div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">Why No-Code Wins</div>
+        <ul class="benefits-list" style="margin-top:1rem">
+          <li>No-code MVPs launch 3–5× faster than traditional development—speed wins markets.</li>
+          <li>10× cheaper than hiring a full dev team—ideal for validating before scaling.</li>
+          <li>Bubble, FlutterFlow, and Webflow can handle enterprise-level complexity and scale.</li>
+          <li>Supabase integration provides a production-grade backend without the overhead.</li>
+          <li>Automation systems eliminate manual workflows, saving hundreds of hours per year.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="cta-section"><h2 class="section-title" style="text-align:center">Ready to launch your app<br><span class="grad-text">this month?</span></h2><div style="display:flex;gap:1rem;justify-content:center;margin-top:2rem"><button class="btn-primary" onclick="navigate('booking')">Book a Strategy Call →</button></div></div>
+  <footer><div class="footer-bottom"><p>© 2025 Ayan Sharma</p><button class="btn-secondary" onclick="navigate('services')" style="padding:0.5rem 1rem;font-size:0.85rem">← All Services</button></div></footer>
+</div>
+
+<!-- ========================== ABOUT PAGE ========================== -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="section-label">The Founder</div>
+    <h1 class="section-title">Meet <span class="grad-text">Ayan Sharma</span></h1>
+    <p class="section-sub">"Building Digital Systems That Help Businesses Scale Faster."</p>
+  </div>
+
+  <section>
+    <div class="two-col">
+      <div>
+        <div style="background:linear-gradient(135deg,#c8f000,#3d5200);border-radius:2px;aspect-ratio:3/4;max-width:360px;display:flex;align-items:center;justify-content:center;font-size:5rem;opacity:0.8">👤</div>
+      </div>
+      <div>
+        <div class="section-label">The Story</div>
+        <h2 class="section-title" style="font-size:clamp(1.8rem,4vw,2.5rem)">From Curiosity to<br><span class="grad-text">Category Leadership</span></h2>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem">Ayan Sharma started his journey in digital marketing and design with a simple belief: that small and medium businesses deserve world-class digital execution—not just the Fortune 500 companies with million-dollar agency retainers.</p>
+        <p style="color:var(--muted);line-height:1.8;margin-bottom:1.5rem">After years of working across design, development, copywriting, and growth marketing for brands across India, the US, and the UAE, Ayan built a full-service agency that operates with the precision of a product studio and the creativity of an award-winning design firm.</p>
+        <p style="color:var(--muted);line-height:1.8">Today, Ayan Sharma's agency is the go-to partner for founders, creators, and growing businesses who want to compete at the highest level.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--surface);margin:0">
+    <div class="section-label">Journey</div>
+    <h2 class="section-title">The Timeline</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div>
+          <div class="timeline-year">2020</div>
+          <h3>First Client, First Win</h3>
+          <p>Started freelancing in graphic design and social media management. First client 10× their Instagram following in 90 days.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div>
+          <div class="timeline-year">2021</div>
+          <h3>Expanded Into Development</h3>
+          <p>Added web development and landing page services. Revenue doubled. First international client from the UAE.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div>
+          <div class="timeline-year">2022</div>
+          <h3>Full Agency Model</h3>
+          <p>Built a core team of specialists. Launched SEO and email marketing services. Crossed 50 active clients.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div>
+          <div class="timeline-year">2023</div>
+          <h3>No-Code & Automation</h3>
+          <p>Added no-code development capability. Launched first SaaS products for clients. Agency crossed ₹1 Cr. in annual revenue.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div>
+          <div class="timeline-year">2025</div>
+          <h3>Premium Agency Status</h3>
+          <p>150+ clients served. 9 specialized services. Recognized as one of India's most results-driven digital agencies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="about-stats">
+      <div class="about-stat"><div class="num grad-text">150+</div><div class="lbl">Clients Served</div></div>
+      <div class="about-stat"><div class="num grad-text">5+</div><div class="lbl">Years in Business</div></div>
+      <div class="about-stat"><div class="num grad-text">9</div><div class="lbl">Core Services</div></div>
+      <div class="about-stat"><div class="num grad-text">12+</div><div class="lbl">Team Members</div></div>
+    </div>
+  </section>
+
+  <section style="background:var(--surface);margin:0">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">Skills & <span class="grad-text">Superpowers</span></h2>
+    <div class="skills-grid">
+      <span class="skill-tag">Brand Strategy</span>
+      <span class="skill-tag">Performance Marketing</span>
+      <span class="skill-tag">UI/UX Design</span>
+      <span class="skill-tag">SEO & Content</span>
+      <span class="skill-tag">Email Marketing</span>
+      <span class="skill-tag">Conversion Optimization</span>
+      <span class="skill-tag">No-Code Development</span>
+      <span class="skill-tag">Funnel Architecture</span>
+      <span class="skill-tag">Video Production</span>
+      <span class="skill-tag">LinkedIn Personal Brand</span>
+      <span class="skill-tag">Growth Hacking</span>
+      <span class="skill-tag">Business Automation</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Philosophy</div>
+    <h2 class="section-title">What I Believe About<br><span class="grad-text">Building Businesses</span></h2>
+    <div class="grid-3" style="margin-top:2rem">
+      <div class="card"><h3 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.6rem">Execution Beats Perfection</h3><p style="font-size:0.875rem;color:var(--muted);line-height:1.6">The best strategy in the world means nothing without relentless, high-quality execution. We ship fast, learn fast, and improve fast.</p></div>
+      <div class="card"><h3 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.6rem">Clients Are Partners</h3><p style="font-size:0.875rem;color:var(--muted);line-height:1.6">Your success is our success. We don't take projects—we take ownership. Every client relationship is a long-term partnership.</p></div>
+      <div class="card"><h3 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:0.6rem">Quality Has No Ceiling</h3><p style="font-size:0.875rem;color:var(--muted);line-height:1.6">We raise the quality bar on every project. Good enough is never good enough when you're competing for market leadership.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-section">
+    <h2 class="section-title" style="text-align:center">Let's Build Something<br><span class="grad-text">Together</span></h2>
+    <div style="display:flex;gap:1rem;justify-content:center;margin-top:2rem;flex-wrap:wrap">
+      <button class="btn-primary" onclick="navigate('booking')">Book a Call with Ayan →</button>
+      <button class="btn-secondary" onclick="navigate('contact')">Send a Message</button>
+    </div>
+  </div>
+  <footer><div class="footer-bottom"><p>© 2025 Ayan Sharma</p></div></footer>
+</div>
+
+<!-- ========================== PRICING PAGE ========================== -->
+<div class="page" id="page-pricing">
+  <section>
+    <div class="section-label" style="text-align:center">Pricing</div>
+    <h1 class="section-title" style="text-align:center">Transparent Pricing for<br><span class="grad-text">Serious Brands</span></h1>
+    <p class="section-sub" style="margin:0 auto 1rem;text-align:center">Flexible plans designed to match your stage of growth. All plans include a dedicated account manager and weekly progress reports.</p>
+    <div style="display:flex;justify-content:center;margin-bottom:1rem">
+      <div style="background:var(--glass);border:1px solid var(--border);border-radius:100px;padding:0.3rem;display:flex;gap:0.3rem">
+        <button id="billing-monthly" style="padding:0.45rem 1.2rem;border-radius:2px;border:none;background:#c8f000;color:#080808;font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer" onclick="setBilling('monthly')">Monthly</button>
+        <button id="billing-yearly" style="padding:0.45rem 1.2rem;border-radius:2px;border:none;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer" onclick="setBilling('yearly')">Yearly <span style="color:#c8f000;font-size:0.75rem">–20%</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-plan">Starter</div>
+        <div class="pricing-price grad-text" id="price-starter">₹25K</div>
+        <div class="pricing-period">/month</div>
+        <div class="pricing-desc">For early-stage businesses and solo founders ready to build a digital presence.</div>
+        <ul class="pricing-features">
+          <li>2 Core Services</li>
+          <li>Basic Brand Identity</li>
+          <li>8 Social Media Posts/mo</li>
+          <li>Monthly Analytics Report</li>
+          <li>Email Support</li>
+          <li>2 Revision Rounds</li>
+        </ul>
+        <button class="btn-secondary" style="width:100%" onclick="navigate('booking')">Get Started</button>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-plan">Growth</div>
+        <div class="pricing-price grad-text" id="price-growth">₹55K</div>
+        <div class="pricing-period">/month</div>
+        <div class="pricing-desc">For growing businesses ready to scale their marketing and digital systems.</div>
+        <ul class="pricing-features">
+          <li>4 Core Services</li>
+          <li>Full Brand Identity Suite</li>
+          <li>20 Social Media Posts/mo</li>
+          <li>Landing Page Design</li>
+          <li>Email Automation Setup</li>
+          <li>Weekly Reports</li>
+          <li>Priority Slack Support</li>
+          <li>Unlimited Revisions</li>
+        </ul>
+        <button class="btn-primary" style="width:100%" onclick="navigate('booking')">Get Started →</button>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-plan">Scale</div>
+        <div class="pricing-price grad-text" id="price-scale">₹1.1L</div>
+        <div class="pricing-period">/month</div>
+        <div class="pricing-desc">For ambitious brands that want to dominate their market with full-service execution.</div>
+        <ul class="pricing-features">
+          <li>All 9 Services</li>
+          <li>Complete Brand Ecosystem</li>
+          <li>40 Social Media Posts/mo</li>
+          <li>Full Funnel + Automation</li>
+          <li>Website Development</li>
+          <li>SEO + Content Strategy</li>
+          <li>Daily Slack Access</li>
+          <li>Bi-weekly Strategy Calls</li>
+        </ul>
+        <button class="btn-secondary" style="width:100%" onclick="navigate('booking')">Get Started</button>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-plan">Enterprise</div>
+        <div class="pricing-price grad-text">Custom</div>
+        <div class="pricing-period">bespoke engagement</div>
+        <div class="pricing-desc">For high-growth companies and enterprise brands that need a true agency partner.</div>
+        <ul class="pricing-features">
+          <li>Dedicated Team Pod</li>
+          <li>Custom Scope of Work</li>
+          <li>SLA Guaranteed</li>
+          <li>Dedicated Account Lead</li>
+          <li>White-Label Available</li>
+          <li>Custom Reporting</li>
+          <li>Quarterly Strategy Reviews</li>
+          <li>24/7 Emergency Support</li>
+        </ul>
+        <button class="btn-secondary" style="width:100%" onclick="navigate('contact')">Contact Us</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--surface);margin:0">
+    <h2 class="section-title" style="text-align:center">Everything Included in<br><span class="grad-text">Every Plan</span></h2>
+    <div class="grid-3" style="margin-top:2.5rem">
+      <div class="why-card"><div class="why-icon">📊</div><h3>Weekly Reports</h3><p>Know exactly what's being done and what results it's driving. Full transparency, always.</p></div>
+      <div class="why-card"><div class="why-icon">👤</div><h3>Dedicated Account Manager</h3><p>One point of contact who knows your brand inside out and manages your entire relationship.</p></div>
+      <div class="why-card"><div class="why-icon">🔄</div><h3>Revision Guarantee</h3><p>We iterate until you're 100% satisfied. Our work meets the brief or we revise at no extra cost.</p></div>
+      <div class="why-card"><div class="why-icon">🔒</div><h3>NDA & IP Protection</h3><p>All work is confidential. You own 100% of everything we create for you.</p></div>
+      <div class="why-card"><div class="why-icon">📞</div><h3>Monthly Strategy Calls</h3><p>Regular strategic check-ins to align on goals, review results, and plan next steps.</p></div>
+      <div class="why-card"><div class="why-icon">📈</div><h3>ROI Tracking</h3><p>Every deliverable is tied to measurable KPIs. We track what matters and optimize accordingly.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-section">
+    <h2 class="section-title" style="text-align:center">Not sure which plan is right?<br><span class="grad-text">Let's figure it out together.</span></h2>
+    <div style="display:flex;gap:1rem;justify-content:center;margin-top:2rem">
+      <button class="btn-primary" onclick="navigate('booking')">Book a Free Strategy Call →</button>
+    </div>
+  </div>
+  <footer><div class="footer-bottom"><p>© 2025 Ayan Sharma</p></div></footer>
+</div>
+
+<!-- ========================== BOOKING PAGE ========================== -->
+<div class="page" id="page-booking">
+  <section>
+    <div class="section-label" style="text-align:center">Book a Call</div>
+    <h1 class="section-title" style="text-align:center">Let's Talk About<br><span class="grad-text">Growing Your Business</span></h1>
+    <p class="section-sub" style="margin:0 auto 0;text-align:center">Fill out the form below and we'll get back to you within 24 hours to confirm your strategy call.</p>
+
+    <div class="booking-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input class="form-control" type="text" placeholder="Rahul">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input class="form-control" type="text" placeholder="Sharma">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input class="form-control" type="email" placeholder="rahul@company.com">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input class="form-control" type="tel" placeholder="+91 9876543210">
+      </div>
+      <div class="form-group">
+        <label>Company / Brand Name</label>
+        <input class="form-control" type="text" placeholder="Your company name">
+      </div>
+      <div class="form-group">
+        <label>Service You're Interested In</label>
+        <select class="form-control">
+          <option value="">Select a service...</option>
+          <option>Graphic Design</option>
+          <option>Video Editing</option>
+          <option>Copywriting & Ghostwriting</option>
+          <option>Social Media Management</option>
+          <option>SEO Optimization</option>
+          <option>Email Marketing & Funnels</option>
+          <option>Landing Page Building</option>
+          <option>Website Development</option>
+          <option>No-Code App Development</option>
+          <option>Full-Service Retainer</option>
+          <option>I need help deciding</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Monthly Budget Range</label>
+        <select class="form-control">
+          <option value="">Select budget range...</option>
+          <option>Under ₹25,000</option>
+          <option>₹25,000 – ₹55,000</option>
+          <option>₹55,000 – ₹1,10,000</option>
+          <option>₹1,10,000+</option>
+          <option>Project-based (one time)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Project Timeline</label>
+        <select class="form-control">
+          <option value="">When do you want to start?</option>
+          <option>ASAP (within 1 week)</option>
+          <option>This month</option>
+          <option>Next 1–3 months</option>
+          <option>Just exploring for now</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell us about your project</label>
+        <textarea class="form-control" rows="4" placeholder="Brief description of your goals, challenges, and what you're trying to achieve..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center" onclick="submitBooking()">Book My Strategy Call →</button>
+      <p style="text-align:center;font-size:0.8rem;color:var(--muted);margin-top:1rem">No obligations. Free 45-minute strategy session. We'll build you a custom roadmap.</p>
+    </div>
+  </section>
+  <footer><div class="footer-bottom"><p>© 2025 Ayan Sharma</p></div></footer>
+</div>
+
+<!-- ========================== CONTACT PAGE ========================== -->
+<div class="page" id="page-contact">
+  <section>
+    <div class="section-label">Get In Touch</div>
+    <h1 class="section-title">Let's Start a<br><span class="grad-text">Conversation</span></h1>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <h4>Email</h4>
+            <p>hello@ayansharma.agency</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <h4>WhatsApp / Phone</h4>
+            <p>+91 98765 43210</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Location</h4>
+            <p>India — Serving clients globally</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Response Time</h4>
+            <p>Within 24 hours on business days</p>
+          </div>
+        </div>
+        <div style="margin-top:2rem">
+          <h4 style="font-size:0.85rem;margin-bottom:1rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em">Follow On Social</h4>
+          <div class="social-links">
+            <a class="social-link" title="LinkedIn">in</a>
+            <a class="social-link" title="Instagram">ig</a>
+            <a class="social-link" title="Twitter/X">𝕏</a>
+            <a class="social-link" title="YouTube">▶</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="booking-form" style="margin:0;padding:2rem">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input class="form-control" type="text" placeholder="Rahul Sharma">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input class="form-control" type="email" placeholder="rahul@company.com">
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input class="form-control" type="text" placeholder="How can we help?">
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea class="form-control" rows="5" placeholder="Tell us about your project or question..."></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center" onclick="submitContact()">Send Message →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Quick <span class="grad-text">Answers</span></h2>
+    <div class="faq-list" style="max-width:none">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">What's the best way to reach you? <span class="faq-icon">+</span></button><div class="faq-a">Email and WhatsApp are the fastest. For urgent projects, WhatsApp is ideal. We aim to respond to all inquiries within 24 hours.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">Do you take on small projects? <span class="faq-icon">+</span></button><div class="faq-a">Yes, for specific one-off projects like logo design, landing pages, or SEO audits. We evaluate each project on a case-by-case basis.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)">How do you handle revisions? <span class="faq-icon">+</span></button><div class="faq-a">Growth and Scale plans include unlimited revisions. Starter includes 2 rounds. We iterate until you're fully satisfied within the agreed scope.</div></div>
+    </div>
+  </section>
+  <footer><div class="footer-bottom"><p>© 2025 Ayan Sharma</p></div></footer>
+</div>
+
+<!-- ========================== SCRIPTS ========================== -->
+<script>
+// ─── Page Navigation ───────────────────────────────────────
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => { initReveal(); initParallax(); initCounters(); }, 80);
+  }
+}
+
+// ─── Theme ─────────────────────────────────────────────────
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-theme');
+  html.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+  document.querySelector('.theme-toggle').textContent = current === 'dark' ? '☀' : '☽';
+}
+
+// ─── Mobile Menu ────────────────────────────────────────────
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ─── FAQ ────────────────────────────────────────────────────
+function toggleFAQ(btn) {
+  const item = btn.parentElement;
+  item.classList.toggle('open');
+}
+
+// ─── Cursor ─────────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+function animRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animRing); }
+animRing();
+document.addEventListener('mousedown', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2)'; });
+document.addEventListener('mouseup',   () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; });
+
+// ─── Particles ───────────────────────────────────────────────
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resizeCanvas() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+for (let i = 0; i < 80; i++) {
+  particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 1.5 + 0.3, vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4, alpha: Math.random() * 0.4 + 0.1 });
+}
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(200,240,0,${p.alpha})`; ctx.fill();
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
+  });
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 100) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(200,240,0,${0.08 * (1 - dist/100)})`; ctx.lineWidth = 0.5; ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ══════════════════════════════════════════════════════════════
+// ── SCROLL ANIMATION ENGINE ──────────────────────────────────
+// ══════════════════════════════════════════════════════════════
+
+// ─── 1. Scroll progress bar ──────────────────────────────────
+const progressBar = document.getElementById('scroll-progress');
+function updateProgress() {
+  const scrolled = window.scrollY;
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (total > 0 ? (scrolled / total) * 100 : 0) + '%';
+}
+
+// ─── 2. Nav shrink ───────────────────────────────────────────
+const navEl = document.querySelector('nav');
+function updateNav() {
+  navEl.classList.toggle('scrolled', window.scrollY > 60);
+}
+
+// ─── 3. Scroll Reveal ────────────────────────────────────────
+let revealObs = null;
+function initReveal() {
+  const revealClasses = ['.reveal', '.reveal-left', '.reveal-right', '.reveal-scale'];
+  const els = document.querySelectorAll(revealClasses.join(','));
+
+  if (revealObs) revealObs.disconnect();
+  revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // shimmer cards on reveal
+        if (e.target.classList.contains('service-card') || e.target.classList.contains('testi-card')) {
+          e.target.classList.add('card-shimmer');
+        }
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  els.forEach(el => {
+    if (!el.classList.contains('visible')) revealObs.observe(el);
+  });
+}
+
+// ─── 4. Animated section title underlines ────────────────────
+let titleObs = null;
+function initTitleLines() {
+  const titles = document.querySelectorAll('.section-title');
+  if (titleObs) titleObs.disconnect();
+  titleObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('line-visible');
+        titleObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  titles.forEach(t => titleObs.observe(t));
+}
+
+// ─── 5. Counter animation (scroll-triggered) ─────────────────
+let counterDone = false;
+let counterObs = null;
+function initCounters() {
+  counterDone = false;
+  const counterEls = document.querySelectorAll('[data-count]');
+  if (!counterEls.length) return;
+  if (counterObs) counterObs.disconnect();
+  counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !counterDone) {
+        counterDone = true;
+        counterEls.forEach(el => {
+          const target = parseInt(el.getAttribute('data-count'));
+          const suffix = el.nextElementSibling?.textContent?.includes('Year') ? '' : (target === 98 ? '%' : '+');
+          let start = 0;
+          const duration = 1600;
+          const startTime = performance.now();
+          function tick(now) {
+            const t = Math.min((now - startTime) / duration, 1);
+            // easeOutExpo
+            const ease = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+            el.textContent = Math.floor(ease * target) + suffix;
+            if (t < 1) requestAnimationFrame(tick);
+            else { el.textContent = target + suffix; el.classList.add('num-glow'); el.classList.add('count-done'); }
+          }
+          requestAnimationFrame(tick);
+        });
+        counterObs.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+  counterEls.forEach(el => counterObs.observe(el));
+}
+
+// ─── 6. Parallax ─────────────────────────────────────────────
+let ticking = false;
+let parallaxEls = [];
+function initParallax() {
+  parallaxEls = [
+    ...Array.from(document.querySelectorAll('.orb1')).map(el => ({ el, speed: 0.18 })),
+    ...Array.from(document.querySelectorAll('.orb2')).map(el => ({ el, speed: -0.12 })),
+    ...Array.from(document.querySelectorAll('.orb3')).map(el => ({ el, speed: 0.22 })),
+  ];
+}
+
+function applyParallax() {
+  const scrollY = window.scrollY;
+  parallaxEls.forEach(({ el, speed }) => {
+    el.style.transform = `translateY(${scrollY * speed}px)`;
+  });
+}
+
+// ─── 7. Stagger children on visible parent ───────────────────
+let staggerObs = null;
+function initStagger() {
+  const grids = document.querySelectorAll('.services-grid, .why-grid, .testi-grid, .pricing-grid, .features-grid, .deliverables-grid, .about-stats, .results-grid');
+  if (staggerObs) staggerObs.disconnect();
+  staggerObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        Array.from(e.target.children).forEach((child, i) => {
+          child.style.transitionDelay = `${i * 0.07}s`;
+          child.classList.add('reveal');
+          setTimeout(() => child.classList.add('visible'), 50 + i * 70);
+        });
+        staggerObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  grids.forEach(g => staggerObs.observe(g));
+}
+
+// ─── 8. Process step highlight on scroll ─────────────────────
+let processObs = null;
+function initProcessSteps() {
+  const steps = document.querySelectorAll('.process-step');
+  if (processObs) processObs.disconnect();
+  processObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.borderTopColor = 'rgba(200,240,0,0.5)';
+        e.target.style.background = 'rgba(200,240,0,0.03)';
+      } else {
+        e.target.style.borderTopColor = '';
+        e.target.style.background = '';
+      }
+    });
+  }, { threshold: 0.5 });
+  steps.forEach(s => processObs.observe(s));
+}
+
+// ─── 9. Hero text stagger on load ────────────────────────────
+function animateHero() {
+  const badge   = document.querySelector('.hero-badge');
+  const title   = document.querySelector('.hero-title');
+  const sub     = document.querySelector('.hero-sub');
+  const ctas    = document.querySelector('.hero-ctas');
+  const stats   = document.querySelector('.hero-stats');
+
+  [badge, title, sub, ctas, stats].forEach((el, i) => {
+    if (!el) return;
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(28px)';
+    el.style.transition = `opacity 0.8s cubic-bezier(0.22,1,0.36,1) ${i * 0.12}s, transform 0.8s cubic-bezier(0.22,1,0.36,1) ${i * 0.12}s`;
+    requestAnimationFrame(() => {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    });
+  });
+}
+
+// ─── 10. Scroll number ticker in stats (live feedback) ────────
+function initScrollStats() {
+  const stats = document.querySelectorAll('.hero-stat .num[data-count]');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { initCounters(); obs.disconnect(); } });
+  }, { threshold: 0.6 });
+  stats.forEach(s => obs.observe(s));
+}
+
+// ─── 11. Floating dots (decorative) ──────────────────────────
+function spawnFloatDots() {
+  const hero = document.querySelector('.hero-bg');
+  if (!hero) return;
+  for (let i = 0; i < 5; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'float-dot';
+    const size = 60 + Math.random() * 120;
+    dot.style.cssText = `width:${size}px;height:${size}px;left:${10 + Math.random()*80}%;top:${10 + Math.random()*70}%;animation-delay:${Math.random()*4}s;animation-duration:${5+Math.random()*4}s`;
+    hero.appendChild(dot);
+  }
+}
+
+// ─── 12. Master scroll handler ───────────────────────────────
+function onScroll() {
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      updateProgress();
+      updateNav();
+      applyParallax();
+      ticking = false;
+    });
+    ticking = true;
+  }
+}
+
+// ─── INIT ────────────────────────────────────────────────────
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', initParallax);
+
+window.addEventListener('load', () => {
+  initReveal();
+  initParallax();
+  initCounters();
+  initStagger();
+  initProcessSteps();
+  initTitleLines();
+  animateHero();
+  spawnFloatDots();
+  updateProgress();
+  updateNav();
+});
+
+// ─── Billing Toggle ──────────────────────────────────────────
+const prices = {
+  monthly: { starter: '₹25K', growth: '₹55K', scale: '₹1.1L' },
+  yearly: { starter: '₹20K', growth: '₹44K', scale: '₹88K' }
+};
+function setBilling(type) {
+  ['monthly','yearly'].forEach(t => {
+    const btn = document.getElementById('billing-' + t);
+    btn.style.background = t === type ? '#c8f000' : 'transparent';
+    btn.style.color = t === type ? '#080808' : 'var(--muted)';
+  });
+  document.getElementById('price-starter').textContent = prices[type].starter;
+  document.getElementById('price-growth').textContent = prices[type].growth;
+  document.getElementById('price-scale').textContent = prices[type].scale;
+}
+
+// ─── Forms ───────────────────────────────────────────────────
+function submitBooking() {
+  const btn = event.target;
+  btn.textContent = '✓ Request Received!';
+  btn.style.background = 'linear-gradient(135deg,#059669,#10b981)';
+  setTimeout(() => { btn.textContent = 'Book My Strategy Call →'; btn.style.background = ''; }, 3000);
+}
+function submitContact() {
+  const btn = event.target;
+  btn.textContent = '✓ Message Sent!';
+  btn.style.background = 'linear-gradient(135deg,#059669,#10b981)';
+  setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; }, 3000);
+}
+</script>
+</body>
+</html>
